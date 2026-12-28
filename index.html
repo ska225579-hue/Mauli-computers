@@ -475,3 +475,71 @@
 
 </body>
 </html>
+  <script>
+    // Yahan aapki GitHub par upload ki gayi EXACT photos ke naam hain
+    const products = [
+      { img: "IMG-20261228-WA0004.jpg", cat: "camera", title: "CCTV / Solar Camera 1", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0005.jpg", cat: "camera", title: "CCTV / Solar Camera 2", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0006.jpg", cat: "camera", title: "CCTV / Solar Camera 3", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0007.jpg", cat: "camera", title: "CCTV / Solar Camera 4", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0008.jpg", cat: "camera", title: "CCTV / Solar Camera 5", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0009.jpg", cat: "camera", title: "CCTV / Solar Camera 6", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0010.jpg", cat: "camera", title: "CCTV / Solar Camera 7", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0011.jpg", cat: "camera", title: "CCTV / Solar Camera 8", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0012.jpg", cat: "camera", title: "CCTV / Solar Camera 9", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0013.jpg", cat: "camera", title: "CCTV / Solar Camera 10", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0014.jpg", cat: "camera", title: "CCTV / Solar Camera 11", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0015.jpg", cat: "camera", title: "CCTV / Solar Camera 12", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0016.jpg", cat: "camera", title: "CCTV / Solar Camera 13", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0017.jpg", cat: "camera", title: "CCTV / Solar Camera 14", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0018.jpg", cat: "camera", title: "CCTV / Solar Camera 15", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0019.jpg", cat: "camera", title: "CCTV / Solar Camera 16", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0020.jpg", cat: "camera", title: "CCTV / Solar Camera 17", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0021.jpg", cat: "camera", title: "CCTV / Solar Camera 18", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0022.jpg", cat: "printer", title: "Printer / Product 19", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0023.jpg", cat: "printer", title: "Printer / Product 20", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0024.jpg", cat: "printer", title: "Printer / Product 21", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0025.jpg", cat: "printer", title: "Printer / Product 22", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0026.jpg", cat: "printer", title: "Printer / Product 23", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0027.jpg", cat: "printer", title: "Printer / Product 24", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0028.jpg", cat: "printer", title: "Printer / Product 25", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0029.jpg", cat: "printer", title: "Printer / Product 26", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0030.jpg", cat: "printer", title: "Printer / Product 27", desc: "Best quality product at Mauli Computers, Jalna." },
+      { img: "IMG-20261228-WA0031.jpg", cat: "printer", title: "Printer / Product 28", desc: "Best quality product at Mauli Computers, Jalna." }
+    ];
+
+    const grid = document.getElementById("productGrid");
+
+    function renderProducts(filter = "all") {
+      grid.innerHTML = "";
+      products.forEach(p => {
+        if (filter !== "all" && p.cat !== filter) return;
+        const msg = encodeURIComponent(`Hello Mauli Computers, I want to enquire about ${p.title}`);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" onclick="openModal('${p.img}')" loading="lazy" />
+          <div class="card-body">
+            <div class="card-category">${p.cat === 'camera' ? 'CCTV & Solar Camera' : 'Printer / Accessories'}</div>
+            <div class="card-title">${p.title}</div>
+            <div class="card-desc">${p.desc}</div>
+            <a class="wa-btn" href="https://wa.me/918888574991?text=${msg}" target="_blank">Enquire on WhatsApp</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(category);
+    }
+
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imgModal').style.display = 'flex';
+    }
+
+    renderProducts();
+  </script>
