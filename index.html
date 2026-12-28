@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mauli Computers | Sales & Service - Jalna</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 4px solid #d32f2f;
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #d32f2f;
+      letter-spacing: 1px;
+    }
+
+    .brand-sub {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .contact-bar a {
+      text-decoration: none;
+      color: #fff;
+      background: #1b5e20;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .contact-bar a:hover {
+      background: #2e7d32;
+    }
+
+    .address-text {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #444;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      display: block;
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 28px 0 16px;
+      color: #111;
+    }
+
+    .section-title span {
+      border-bottom: 3px solid #d32f2f;
+      padding-bottom: 4px;
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 0 15px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border: 2px solid #d32f2f;
+      background: #fff;
+      color: #d32f2f;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #d32f2f;
+      color: #fff;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      max-width: 1150px;
+      margin: 0 auto 40px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #f9f9f9;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #d32f2f;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 12px;
+      flex-grow: 1;
+    }
+
+    .wa-btn {
+      display: block;
+      text-align: center;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .wa-btn:hover {
+      background: #1ebe57;
+    }
+
+    /* Services & Brands */
+    .info-box {
+      max-width: 1120px;
+      margin: 0 auto 30px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: #f1f3f5;
+      border: 1px solid #ddd;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #ddd;
+      text-align: center;
+      padding: 20px 15px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Image Popup Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-title">MAULI COMPUTERS</div>
+    <div class="brand-sub">Sales &amp; Service</div>
+    <div class="badge">Nivrutti Rede | Pro. Dnyaneshwar Rede</div>
+
+    <div class="contact-bar">
+      <a href="tel:7798778645">📞 7798778645</a>
+      <a href="tel:8888574991">📞 8888574991</a>
+    </div>
+    <div class="address-text">
+      📍 In Front of AP Patel Petrolium, Mundada Tower, Shop No.3, Mastgad, Station Road, Jalna - 431203
+    </div>
+  </header>
+
+  <!-- Main Card Image -->
+  <div class="hero-card">
+    <img src="1000036497.jpg" alt="Mauli Computers Jalna Banner" />
+  </div>
+
+  <!-- Products Section -->
+  <h2 class="section-title"><span>Our Products</span></h2>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('camera', this)">CCTV &amp; Solar Cameras</button>
+    <button class="filter-btn" onclick="filterProducts('printer', this)">Printers</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <!-- 1. G15 Solar Triple Cam -->
+    <div class="card" data-category="camera">
+      <img src="1000036512.jpg" alt="G15 4G Triple Cam Solar Camera" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">4G Solar Camera</div>
+        <div class="card-title">G15 - 4MP Triple Cam with Solar Panel &amp; Flood Light</div>
+        <div class="card-desc">4G SIM based, Colour Night Vision, Two Way Talk, Motion Detection, IP66 Weatherproof, TF Card &amp; Alarm Support. All 3 cameras Pan-Tilt via Mobile App.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20G15%20Solar%20Triple%20Cam" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 2. G12 Solar Triple Cam -->
+    <div class="card" data-category="camera">
+      <img src="1000036509.jpg" alt="G12 4G Triple Cam Solar Camera" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">4G Solar Camera</div>
+        <div class="card-title">G12 - 4MP Triple Cam with Solar Panel</div>
+        <div class="card-desc">4G Network SIM, Solar + Battery, Infrared + White LEDs, H.265 Support, Two Way Talk, IP66 Weatherproof &amp; Alarm Support.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20G12%20Solar%20Triple%20Cam" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 3. G14 Solar Street Light Cam -->
+    <div class="card" data-category="camera">
+      <img src="1000036470.jpg" alt="G14 4G Triple Cam Solar Street Light" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">Solar Street Light Camera</div>
+        <div class="card-title">G14 - 4MP Triple Cam with Solar Panel &amp; Street Light</div>
+        <div class="card-desc">4G Network SIM based, Solar + LED Street Lights, Colour Night Vision, Two Way Talk, Motion Detection &amp; IP66 Weatherproof.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20G14%20Solar%20Street%20Light%20Cam" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 4. KT 290 PTZ 4G -->
+    <div class="card" data-category="camera">
+      <img src="1000036500.jpg" alt="KT 290 PTZ 4G Camera" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">4G PTZ Camera</div>
+        <div class="card-title">KT 290 PTZ - 4G Support IP Camera</div>
+        <div class="card-desc">Full HD Video, Two-way Audio, Human Intrusion Detection, SD Card / Cloud Storage, Day/Night Vision &amp; Alarm Notification (v380pro App).</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20KT%20290%20PTZ%204G%20Camera" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 5. K-111 4G PTZ -->
+    <div class="card" data-category="camera">
+      <img src="1000036428.jpg" alt="K-111 4G Support PTZ Camera" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">4G PTZ Camera</div>
+        <div class="card-title">K-111 - 4G Support PTZ Dual Lens Camera</div>
+        <div class="card-desc">360° Coverage, Two Optional Sensors, Double Screen &amp; Double Channel Synchronous Monitoring for outdoor security.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20K-111%204G%20PTZ%20Camera" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 6. Dual Lens Solar Siren Camera -->
+    <div class="card" data-category="camera">
+      <img src="1000036515.jpg" alt="Dual Lens Solar Camera with Siren" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">Solar Security Camera</div>
+        <div class="card-title">Dual Lens Solar PTZ Camera with Red Siren</div>
+        <div class="card-desc">External Solar Panel, Dual Antenna, High-Power LED Lights, Loud Built-in Siren &amp; 360° PTZ Monitoring.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20Dual%20Lens%20Solar%20Siren%20Camera" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 7. Triple Lens Solar Siren Camera -->
+    <div class="card" data-category="camera">
+      <img src="solar-triple-siren.jpg" alt="Triple Lens Solar PTZ Camera with Siren" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">Solar Security Camera</div>
+        <div class="card-title">Multi-Lens Solar PTZ Camera with Siren</div>
+        <div class="card-desc">Integrated Solar Panel, Multi-Camera Wide Coverage, High-Intensity Night LEDs &amp; Red Alarm Siren.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20Multi-Lens%20Solar%20Siren%20Camera" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 8. Smart & WiFi Cameras Stock -->
+    <div class="card" data-category="camera">
+      <img src="1000036521.jpg" alt="Smart Camera & WiFi Smart Net Camera Stock" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">WiFi &amp; Indoor Cameras</div>
+        <div class="card-title">Smart Cameras &amp; WiFi Smart Net Cameras</div>
+        <div class="card-desc">Bulk stock available for indoor &amp; outdoor WiFi Smart Net Cameras with real-time remote viewing via mobile app.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20WiFi%20Smart%20Net%20Cameras" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 9. Printers Stock -->
+    <div class="card" data-category="printer">
+      <img src="1000036524.jpg" alt="Canon Epson HP Brother Printers Stock" onclick="openModal(this.src)" />
+      <div class="card-body">
+        <div class="card-category">Printers</div>
+        <div class="card-title">Brother, Canon, Epson &amp; HP Printers</div>
+        <div class="card-desc">Available models include Brother DCP-T230, Canon imageCLASS LBP6030B / PIXMA G2012 &amp; G3012, Epson EcoTank L3310 / L3350 / M1120, and HP Smart Tank 585 &amp; 525.</div>
+        <a class="wa-btn" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers,%20I%20want%20to%20know%20more%20about%20Printers%20availability" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Services & Brands -->
+  <div class="info-box">
+    <h3>Our Services</h3>
+    <div class="tags">
+      <span class="tag">Desktop &amp; Laptop</span>
+      <span class="tag">Printers</span>
+      <span class="tag">Toner Refilling</span>
+      <span class="tag">Printer Repairing</span>
+      <span class="tag">Accessories</span>
+      <span class="tag">Networking</span>
+      <span class="tag">CCTV &amp; Security</span>
+    </div>
+
+    <h3 style="margin-top: 22px;">Brands We Deal In</h3>
+    <div class="tags">
+      <span class="tag">ASUS</span>
+      <span class="tag">MSI</span>
+      <span class="tag">GIGABYTE</span>
+      <span class="tag">HP</span>
+      <span class="tag">DELL</span>
+      <span class="tag">Lenovo</span>
+      <span class="tag">Zebion</span>
+      <span class="tag">Fingers</span>
+      <span class="tag">Zebronics</span>
+      <span class="tag">Canon</span>
+      <span class="tag">Epson</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Mauli Computers</strong> — Sales &amp; Service</p>
+    <p>In Front of AP Patel Petrolium, Mundada Tower, Shop No.3, Mastgad, Station Road, Jalna - 431203</p>
+    <p style="margin-top: 6px;">📞 7798778645 | 8888574991</p>
+  </footer>
+
+  <!-- Fullscreen Image Modal -->
+  <div class="modal" id="imgModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Product Preview" />
+  </div>
+
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imgModal').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>
