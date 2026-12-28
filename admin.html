@@ -1,0 +1,263 @@
+here<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Mauli Computers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f6f9; color: #222; padding: 15px; }
+
+    .container { max-width: 750px; margin: 0 auto; }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 4px solid #d32f2f;
+    }
+    header h1 { font-size: 1.5rem; color: #ff5252; }
+    header p { font-size: 0.9rem; color: #ddd; margin-top: 4px; }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: #d32f2f; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    input[type="text"], textarea, select, input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled { background: #999; }
+
+    #status { margin-top: 10px; font-size: 0.9rem; font-weight: 600; text-align: center; }
+
+    /* Product List */
+    .product-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .product-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    .item-info { flex-grow: 1; }
+    .item-title { font-weight: 700; font-size: 0.95rem; }
+    .item-cat { font-size: 0.78rem; color: #d32f2f; font-weight: 600; text-transform: uppercase; }
+    .item-desc { font-size: 0.82rem; color: #555; }
+
+    .del-btn {
+      background: #333;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .del-btn:hover { background: #d32f2f; }
+
+    .view-site {
+      display: inline-block;
+      margin-top: 8px;
+      color: #4caf50;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>MAULI COMPUTERS - ADMIN</h1>
+      <p>Product Photo Upload &amp; Manage Panel</p>
+      <a href="index.html" class="view-site">← Website Dekhein</a>
+    </header>
+
+    <!-- Upload Form -->
+    <div class="card">
+      <h2>Naya Product Add Karein</h2>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label>Product Photo (Mobile Gallery se select karein)</label>
+          <input type="file" id="productImage" accept="image/*" required />
+        </div>
+
+        <div class="form-group">
+          <label>Product Ka Naam</label>
+          <input type="text" id="productTitle" placeholder="Example: G15 Solar Triple Cam" required />
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="productCategory">
+            <option value="camera">CCTV &amp; Solar Camera</option>
+            <option value="printer">Printer / Accessories</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Short Details (Optional)</label>
+          <textarea id="productDesc" rows="2" placeholder="Example: 4G SIM, Colour Night Vision, Two Way Talk"></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="uploadBtn">Upload Product</button>
+        <div id="status"></div>
+      </form>
+    </div>
+
+    <!-- Uploaded Products List -->
+    <div class="card">
+      <h2>Uploaded Products</h2>
+      <div id="productList">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat version - Mobile/GitHub ke liye sabse aasan) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+  <script>
+    // STEP 1: Yahan apna Firebase config paste karein (jo sk-web-developer project mein mila tha)
+    const firebaseConfig = {
+      apiKey: "YAHAN_APNI_API_KEY_DALEIN",
+      authDomain: "YAHAN_APNA_AUTH_DOMAIN",
+      databaseURL: "YAHAN_APNA_DATABASE_URL",
+      projectId: "YAHAN_APNA_PROJECT_ID",
+      storageBucket: "YAHAN_APNA_STORAGE_BUCKET",
+      messagingSenderId: "YAHAN_APNA_SENDER_ID",
+      appId: "YAHAN_APNA_APP_ID"
+    };
+
+    // Firebase Start
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const storage = firebase.storage();
+
+    const form = document.getElementById("uploadForm");
+    const status = document.getElementById("status");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const productList = document.getElementById("productList");
+
+    // Upload Product Logic
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = document.getElementById("productImage").files[0];
+      const title = document.getElementById("productTitle").value.trim();
+      const cat = document.getElementById("productCategory").value;
+      const desc = document.getElementById("productDesc").value.trim() || "Best quality product at Mauli Computers, Jalna.";
+
+      if (!file) return;
+
+      uploadBtn.disabled = true;
+      status.style.color = "#1565c0";
+      status.textContent = "Photo upload ho rahi hai, kripya wait karein...";
+
+      try {
+        const fileName = Date.now() + "_" + file.name;
+        const storageRef = storage.ref("mauli_products/" + fileName);
+        await storageRef.put(file);
+        const imageUrl = await storageRef.getDownloadURL();
+
+        await db.ref("mauli_products").push({
+          title: title,
+          cat: cat,
+          desc: desc,
+          img: imageUrl,
+          storagePath: "mauli_products/" + fileName,
+          createdAt: Date.now()
+        });
+
+        status.style.color = "#2e7d32";
+        status.textContent = "✅ Product successfully upload ho gaya!";
+        form.reset();
+      } catch (err) {
+        status.style.color = "#c62828";
+        status.textContent = "❌ Error: " + err.message;
+      } finally {
+        uploadBtn.disabled = false;
+      }
+    });
+
+    // Uploaded Products Show Karna
+    db.ref("mauli_products").on("value", (snapshot) => {
+      productList.innerHTML = "";
+      if (!snapshot.exists()) {
+        productList.innerHTML = "<p style='color:#666; text-align:center;'>Abhi koi product upload nahi hua hai.</p>";
+        return;
+      }
+
+      const items = [];
+      snapshot.forEach((child) => {
+        items.push({ id: child.key, ...child.val() });
+      });
+      items.reverse(); // Naye product upar dikhenge
+
+      items.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "product-item";
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" />
+          <div class="item-info">
+            <div class="item-cat">${p.cat === 'camera' ? 'CCTV & Solar' : 'Printer'}</div>
+            <div class="item-title">${p.title}</div>
+            <div class="item-desc">${p.desc}</div>
+          </div>
+          <button class="del-btn" onclick="deleteProduct('${p.id}', '${p.storagePath || ''}')">Delete</button>
+        `;
+        productList.appendChild(div);
+      });
+    });
+
+    // Delete Product Logic
+    window.deleteProduct = async (id, storagePath) => {
+      if (!confirm("Kya aap is product ko delete karna chahte hain?")) return;
+      try {
+        await db.ref("mauli_products/" + id).remove();
+        if (storagePath) {
+          await storage.ref(storagePath).delete().catch(() => {});
+        }
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    };
+  </script>
+</body>
+</html>
