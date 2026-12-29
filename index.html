@@ -178,7 +178,13 @@
     import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
-      databaseURL: "https://maulicomputers-4fa66-default-rtdb.firebaseio.com/"
+      apiKey: "AIzaSyCpsUGABdHD_S6V20H9iSA00cSzruCYh5M",
+      authDomain: "maulicomputers-4fa66.firebaseapp.com",
+      databaseURL: "https://maulicomputers-4fa66-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulicomputers-4fa66",
+      storageBucket: "maulicomputers-4fa66.firebasestorage.app",
+      messagingSenderId: "577342217964",
+      appId: "1:577342217964:web:455d528c4cd416de1f8fc9"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -207,7 +213,7 @@
         const p = data[key];
         const name = p.name || "Product";
         const price = p.price ? `<div class="card-price">${p.price}</div>` : "";
-        const imgUrl = p.imageUrl || p.image || "";
+        const imgUrl = p.imageUrl || p.image || p.photo || "";
         const msg = encodeURIComponent(`Hello Mauli Computers, mujhe "${name}" ke baare mein jankari chahiye.`);
 
         const card = document.createElement("div");
@@ -235,7 +241,7 @@
       });
     }, (error) => {
       statusMsg.style.display = "block";
-      statusMsg.textContent = "Products load karne mein dikkat aayi. Kripya page refresh karein.";
+      statusMsg.textContent = "Error: " + error.message;
       console.error(error);
     });
   </script>
