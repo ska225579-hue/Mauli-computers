@@ -1,1 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mauli Computers — Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f3f4f6; color: #111827; }
+    .card {
+      max-width: 520px;
+      margin: 0 auto 20px;
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin: 0 0 12px; font-size: 20px; text-align: center; color: #1e3a8a; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { background: #93c5fd; cursor: not-allowed; }
+    #status { margin-top: 10px; font-size: 14px; text-align: center; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .item {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .item img { width: 100%; height: 130px; object-fit: cover; display: block; background: #f9fafb; }
+    .item .info { padding: 8px; text-align: center; display: flex; flex-direction: column; flex-grow: 1; }
+    .item .name { font-size: 13px; font-weight: 600; margin-bottom: 4px; word-break: break-word; }
+    .item .price { font-size: 12px; color: #1e3a8a; font-weight: 600; margin-bottom: 6px; }
+    .del-btn {
+      margin-top: auto;
+      background: #dc2626;
+      padding: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Mauli Computers — Upload Photo</h1>
+    <label for="productName">Product Name</label>
+    <input type="text" id="productName" placeholder="e.g. G30 Camera / Projector" />
+
+    <label for="productPrice">Price (Optional)</label>
+    <input type="text" id="productPrice" placeholder="e.g. ₹2,500" />
+
+    <label for="photoInput">Select Photo</label>
+    <input type="file" id="photoInput" accept="image/*" />
+
+    <button id="uploadBtn">Upload Product</button>
+    <div id="status"></div>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCpsUGABdHD_S6V20H9iSA00cSzruCYh5M",
+      authDomain: "maulicomputers-4fa66.firebaseapp.com",
+      databaseURL: "https://maulicomputers-4fa66-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulicomputers-4fa66",
+      storageBucket: "maulicomputers-4fa66.firebasestorage.app",
+      messagingSenderId: "577342217964",
+      appId: "1:577342217964:web:455d528c4cd416de1f8fc9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
+
+    const nameEl = document.getElementById("productName");
+    const priceEl = document.getElementById("productPrice");
+    const photoEl = document.getElementById("photoInput");
+    const btn = document.getElementById("uploadBtn");
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("list");
+
+    // Compress image so it loads fast and saves cleanly in Realtime Database
+    function compressImage(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    btn.addEventListener("click", async () => {
+      const name = nameEl.value.trim();
+      const price = priceEl.value.trim();
+      const file = photoEl.files[0];
+
+      if (!name || !file) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Product name aur photo dono zaroori hain!";
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.style.color = "#2563eb";
+      statusEl.textContent = "Upload ho raha hai...";
+
+      try {
+        const imageDataUrl = await compressImage(file);
+        await push(productsRef, {
+          name,
+          price,
+          imageUrl: imageDataUrl,
+          createdAt: Date.now()
+        });
+        statusEl.style.color = "#16a34a";
+        statusEl.textContent = "Product upload ho gaya!";
+        nameEl.value = "";
+        priceEl.value = "";
+        photoEl.value = "";
+      } catch (err) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Error: " + err.message;
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    onValue(productsRef, (snapshot) => {
+      listEl.innerHTML = "";
+      const data = snapshot.val();
+      if (!data) {
+        listEl.innerHTML = '<p style="grid-column: span 2; text-align: center; color: #6b7280;">Abhi koi product nahi hai.</p>';
+        return;
+      }
+
+      Object.keys(data).forEach((key) => {
+        const p = data[key];
+        const card = document.createElement("div");
+        card.className = "item";
+        const imgUrl = p.imageUrl || p.image || p.photo || "";
+        const priceHtml = p.price ? `<div class="price">${p.price}</div>` : "";
+        card.innerHTML = `
+          <img src="${imgUrl}" alt="${p.name || 'Product'}" />
+          <div class="info">
+            <div class="name">${p.name || "Product"}</div>
+            ${priceHtml}
+            <button class="del-btn" data-id="${key}">Delete</button>
+          </div>
+        `;
+        card.querySelector(".del-btn").addEventListener("click", async () => {
+          if (confirm(`"${p.name || 'Product'}" delete karna hai?`)) {
+            await remove(ref(db, `products/${key}`));
+          }
+        });
+        listEl.appendChild(card);
+      });
+    }, (err) => {
+      statusEl.style.color = "#dc2626";
+      statusEl.textContent = "Error: " + err.message;
+    });
+  </script>
+</body>
+</html>
 
