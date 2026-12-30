@@ -1,1 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mauli Computers — Jalna | Sales & Service</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Header */
+    header {
+      background: #1e3a8a;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+    header h1 { font-size: 1.85rem; margin-bottom: 4px; letter-spacing: 0.5px; }
+    header p { font-size: 0.92rem; opacity: 0.92; margin-bottom: 10px; }
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-btn {
+      background: #ffffff;
+      color: #1e3a8a;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .header-btn.wa { background: #25d366; color: #ffffff; }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    #status-msg {
+      text-align: center;
+      color: #4b5563;
+      font-size: 1rem;
+      padding: 40px 10px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: center;
+    }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .card-price {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+
+    .wa-btn {
+      margin-top: auto;
+      display: block;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .wa-btn:hover { background: #1ebe57; }
+
+    /* Image Popup Modal */
+    #imgModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    #imgModal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e3a8a;
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 15px;
+      margin-top: 30px;
+    }
+    footer h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    footer p { font-size: 0.92rem; line-height: 1.6; opacity: 0.95; }
+    footer .phone { margin-top: 8px; font-weight: 700; font-size: 0.98rem; }
+    .map-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: #1e3a8a;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mauli Computers</h1>
+    <p>Sales & Service — Jalna</p>
+    <div class="header-actions">
+      <a class="header-btn" href="tel:+918888574991">Call: 88885 74991</a>
+      <a class="header-btn wa" href="https://wa.me/918888574991?text=Hello%20Mauli%20Computers%2C%20mujhe%20products%20ke%20baare%20mein%20jankari%20chahiye." target="_blank">WhatsApp Chat</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="status-msg">Products load ho rahe hain...</div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Fullscreen Photo View -->
+  <div id="imgModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Product Photo" />
+  </div>
+
+  <footer>
+    <h3>Mauli Computers</h3>
+    <p>
+      Front of AP Patel Petrolium, Mundada Tower, Shop No. 3,<br>
+      Mastgad, Station Road, Jalna - 431203
+    </p>
+    <p class="phone">Contact: +91 88885 74991</p>
+    <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Mauli+Computers,+Mundada+Tower,+Mastgad,+Station+Road,+Jalna+431203" target="_blank">
+      📍 Google Maps par Dekhein
+    </a>
+  </footer>
+
+  <!-- Firebase Realtime Database Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCpsUGABdHD_S6V20H9iSA00cSzruCYh5M",
+      authDomain: "maulicomputers-4fa66.firebaseapp.com",
+      databaseURL: "https://maulicomputers-4fa66-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "maulicomputers-4fa66",
+      storageBucket: "maulicomputers-4fa66.firebasestorage.app",
+      messagingSenderId: "577342217964",
+      appId: "1:577342217964:web:455d528c4cd416de1f8fc9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
+
+    const grid = document.getElementById("productGrid");
+    const statusMsg = document.getElementById("status-msg");
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const whatsappNumber = "918888574991";
+
+    onValue(productsRef, (snapshot) => {
+      grid.innerHTML = "";
+      const data = snapshot.val();
+
+      if (!data) {
+        statusMsg.style.display = "block";
+        statusMsg.textContent = "Abhi koi product upload nahi hua hai.";
+        return;
+      }
+
+      statusMsg.style.display = "none";
+
+      Object.keys(data).forEach((key) => {
+        const p = data[key];
+        const name = p.name || "Product";
+        const price = p.price ? `<div class="card-price">${p.price}</div>` : "";
+        const imgUrl = p.imageUrl || p.image || p.photo || "";
+        const msg = encodeURIComponent(`Hello Mauli Computers, mujhe "${name}" ke baare mein jankari chahiye.`);
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${imgUrl}" alt="${name}" loading="lazy">
+          <div class="card-body">
+            <div class="card-title">${name}</div>
+            ${price}
+            <a class="wa-btn" href="https://wa.me/${whatsappNumber}?text=${msg}" target="_blank">
+              WhatsApp par Order karein
+            </a>
+          </div>
+        `;
+
+        const imgEl = card.querySelector("img");
+        imgEl.addEventListener("click", () => {
+          if (imgUrl) {
+            modalImg.src = imgUrl;
+            modal.style.display = "flex";
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }, (error) => {
+      statusMsg.style.display = "block";
+      statusMsg.textContent = "Error: " + error.message;
+      console.error(error);
+    });
+  </script>
+
+</body>
+</html>
 
